@@ -80,3 +80,45 @@ services/orders.js — replaced deleteDoc() with updateDoc() to set status: 'Can
 OrdersPage.jsx — filtered out cancelled orders using orders.filter().
 
 Soft-cancelling is better for the shop because it keeps a record of cancelled orders instead of permanently deleting them. This allows the shop to review past orders, track cancellations and keep complete order history. However, cancelled orders is hidden from the student's active orders list to indicate it already been canceled from the order list. 
+
+# Week 7 reflection
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+      match /menu/{itemId} {
+        allow read: if true;
+        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+      }
+
+This is menu security rule where it allows all users to read menu items, including guests and students.
+However, only admin and authenticated vendors owner of the shop are allowed to write (create, update or delete menu items).
+isAdmin() function checks admin access, while signedIn() and vendorOwner(vendorId) verify user authenticated and owns the shop.
+This rules prevents students and guests from modifying menu information.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+users  -- Who can read?: User can read their own document, while admin can read all users.
+      -- Who can write?: Admin can update and delete user documents, while user can create their own profile with role student and update information without changing their role.
+
+vendors  -- Who can read?: Everyone can see approved vendors, while admin and vendor owner can read         
+            pending vendor documents.
+         -- Who can write?: Admin can create, update, delete vendor documents, authenticated users can apply 
+         as vendors, and shop owners can update their vendor information without changing approval. 
+
+menu  -- Who can read?: Everyone can read every vendor menu.
+      -- Who can write?: Admin and vendor owner only.
+
+orders  -- Who can read?: The student who placed the order, vendor who owns the shop and admin.
+      -- Who can write?: Students can create orders, and vendors can update the status of the order. 
+      Students can only update pickupTime while status is received, and nobody can delete orders. 
+
+3.  Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+Hiding vendor button in React is not enough to stop the access because React only controls the user interface.
+Student might use developer tools or bypass the interface to send direct requests to Firebase.
+Firestore Security Rules provide protection by checking user's authentication and permissions before allowing database operations.
+
+   match /menu/{itemId} {
+        allow read: if true;
+        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+   }
+
+Here only admin and vendors owner can modify menu items, so student cannot change a menu price. 
+

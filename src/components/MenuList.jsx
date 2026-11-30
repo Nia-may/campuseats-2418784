@@ -28,7 +28,26 @@ function MenuList({ items, maxSpice, setMaxSpice }) {
   }
 
   if (items.length === 0) {
-    return <p className="muted">No items on this menu yet.</p>
+    return <div className="spice-filter">
+        <label htmlFor="maxSpice">
+          Max spice level 🌶️: {maxSpice === 3 ? 'Any': maxSpice}
+        </label>
+
+        <input
+          id="maxSpice"
+          type="range"
+          min="0"
+          max="3"
+          step="1"
+          value={maxSpice}
+          disabled={!user}
+          onChange={(event) =>
+            setMaxSpice(Number(event.target.value))
+          }
+        />
+
+        <p className="muted">No items on this menu yet.</p>
+        </div>
   }
 
   return (

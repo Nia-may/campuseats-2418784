@@ -2,6 +2,8 @@ import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch,
 from 'firebase/firestore'
 import { db } from '../firebase.js'
  
+export const STATUSES=['Received', 'Preparing', 'Ready', 'Collected']
+
 // One order per vendor in the cart, all in a single batch.
 //async: can perform asynchronous operations. (await), also can return promise
 export async function placeOrders(user, cart, details) { 
@@ -33,6 +35,7 @@ item.price, qty })), //map() to transform the cart entries into a new array cont
       //reduce processes the array and accumulates the result into one value
       status: 'Received',
       createdAt: serverTimestamp(),
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     })
   }
   await batch.commit() //only if succeed return //wait until firebase confirm succeed or error first before sends all the prepared write operations to Firestore.
@@ -64,6 +67,13 @@ export function subscribeToMyOrders(uid, onData, onError) {
     onError,// if error occur, call it
   )
 }
+
+export function subscribeToVendorOrders(ownerUid, onData, onError){
+  const q=query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+  return onSnapshot(q, (s) => onData(s.docs.map((d) =>({ id: d.id, ...d.data() }))), onError)
+}
+
+export const updateOrderStatus=(orderId, status) => updateDoc(doc(db, 'orders', orderId), {status})
 
 // Update: change ONE field. The other fields of the order stay as they are.
 export function changePickupTime(orderId, pickupTime) {

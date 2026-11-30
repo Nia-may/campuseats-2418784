@@ -1,7 +1,17 @@
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-card">
-      <div className="thumb" aria-hidden="true">{item.name.charAt(0)}</div>
+      {item.photoUrl ? (
+        <img
+          className="photo"
+          src={item.photoUrl}
+          alt={item.name}
+          />
+      ):(
+        <div className="thumb">
+          {item.name?.charAt(0).toUpperCase()}
+        </div>
+      )}
       <p className="tag">{item.category}</p>
       <p className="spice-badge">
         {item.spiceLevel === 0
