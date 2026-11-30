@@ -110,6 +110,9 @@ orders  -- Who can read?: The student who placed the order, vendor who owns the 
       -- Who can write?: Students can create orders, and vendors can update the status of the order. 
       Students can only update pickupTime while status is received, and nobody can delete orders. 
 
+      Stretch Task: 
+      Students able to change pickup time and cancel order within the first 5 minutes on 'Received' status.
+
 3.  Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 Hiding vendor button in React is not enough to stop the access because React only controls the user interface.
 Student might use developer tools or bypass the interface to send direct requests to Firebase.

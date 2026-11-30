@@ -155,3 +155,29 @@ If the path is not same as mine, I will make changes to it.
 1. The button of steps not working properly where it doesnt show the indicator of received to preparing. I need to check the index.css and see the background colour not work properly. 
 2. I encounter issues when I slide of the spice level, the menu were not shown. I learned that the slider HTML range sliders return strings while Firestore spiceLevel is stored as a number. so I use Number() to converts the slider value into the number.
  #setMaxSpice(Number(event.target.value))
+
+## Week 7
+
+- Tool(s): Chatgpt
+- What I asked for:
+1. To-Do Part
+2. Adding Feature of spice filter and badge to the vendor dashboard
+3. Adding photo url to the menu form
+4. How to add time limit and make rule of changing status following sequence
+
+- What I kept, changed or rejected, and why:
+2. AI recommended me to use spice filter as not spicy, mild, normal, spicy, but i preferred spice filter based on level.
+
+- One thing the AI got wrong and how I fixed it:
+1. I encountered an issue when vendors tried to add new menu items. The subscribeToMenu function required four arguments: vendorId, maxSpice, onData and onError. However, the existing useSubscription call only passed vendorId, causing the callback arguments to be passed incorrectly.
+
+I fixed this by passing a default maximum spice level of 3:
+
+const { data: menu } = useSubscription(
+  subscribeToMenu,
+  [vendorId, 3],
+  []
+)
+
+I also used Number(values.spiceLevel) to convert the selected spice level from a string into a JavaScript number before saving it to Firestore.
+Then, I added a dropdown to the vendor dashboard so vendors can select a spice level from 0 to 3 when adding a menu item.
