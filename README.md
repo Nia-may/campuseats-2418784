@@ -1,4 +1,5 @@
 Credit of vendors from 2410829, 2413042, 2414950, 2418652
+Hosting URL: https://campuseats-2418784.web.app
 
 # React + Vite
 

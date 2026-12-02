@@ -1,6 +1,8 @@
 import { Outlet } from 'react-router'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
+import { Suspense } from 'react'
+import { Loading } from './Status.jsx'
 
 // Wraps every page. <Outlet /> is where the page for the current URL appears.
 function Layout() {
@@ -8,7 +10,9 @@ function Layout() {
     <>
       <Header />
       <main className="container">
-        <Outlet />
+        <Suspense fallback={<Loading />}>   {/* shown while a lazy page downloads */}
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer />
