@@ -125,3 +125,28 @@ Firestore Security Rules provide protection by checking user's authentication an
 
 Here only admin and vendors owner can modify menu items, so student cannot change a menu price. 
 
+# Week 8 reflection
+1.  List your tests (at least 3). For each: what it checks, and what bug it would catch.
+Test: features.test.js
+
+maxSpice = 0 checks that only non-spicy items and items without a spiceLevel (indicate as 0) are displayed. 
+It will catches bugs where spicy items appear even spice level is not 0. 
+maxSpice = 3 checks that all menu items are displayed (below spice level 3). It catches bugs where items that below spice level 3 are not displayed, or if the menu items spice level more than 3, but were displayed.
+no spice level checks that an item without a spice level is treated as 0. It catches bugs that items with missing spice information were excluded. 
+
+2.  Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+I followed the step of the lab 8:
+
+1.firebase login
+2.Initialized firebase hosting using firebase init hosting
+3.Configured the public directory as dist and enabled single-page application, no for overwrite and Github
+4.Adding deploy script "deploy" : "npm run build && firebase deploy" to package.json
+5.Ran npm run deploy to get the hosting URL
+
+Hosting URL: https://campuseats-2418784.web.app
+
+In package.json I'm missing , between every script, so i got the error
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+If I have more time, I want to make more proper dashboard page so it will be more organized and the layout managable for vendor owner. I'm not added image for all the menu, so it would be better to add image to all menu item to make it like proper ordering web. 
+The spice-level filtering logic could be seperate into a pure function instead of keeping it embedded in other components and Firebase queries. This would make the code easier to test, maintain, and reuse. 

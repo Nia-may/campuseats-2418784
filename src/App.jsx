@@ -1,16 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { CartProvider } from './context/CartProvider.jsx'
 import Layout from './components/Layout.jsx'
-import HomePage from './pages/HomePage.jsx'
-import VendorPage from './pages/VendorPage.jsx'
-import CartPage from './pages/CartPage.jsx'
-import OrdersPage from './pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
-import LoginPage from './pages/LoginPage.jsx'
-import RegisterPage from './pages/RegisterPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
 import { lazy } from 'react' 
 // App only wires things together: the router, the provider and the route table.
@@ -19,6 +12,15 @@ import { lazy } from 'react'
 const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
+
+//stretch task to improve performance score of lighthouse - lab 8
+const HomePage = lazy(() => import('./pages/HomePage.jsx'))
+const VendorPage = lazy(() => import('./pages/VendorPage.jsx'))
+const CartPage = lazy(() => import('./pages/CartPage.jsx'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage.jsx'))
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'))
+const BecomeVendorPage = lazy(() => import('./pages/BecomeVendorPage.jsx'))
 
 function App() {
   return (

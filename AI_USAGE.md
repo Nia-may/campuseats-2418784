@@ -181,3 +181,25 @@ const { data: menu } = useSubscription(
 
 I also used Number(values.spiceLevel) to convert the selected spice level from a string into a JavaScript number before saving it to Firestore.
 Then, I added a dropdown to the vendor dashboard so vendors can select a spice level from 0 to 3 when adding a menu item.
+
+## Week 8
+
+- Tool(s): ChatGpt
+- What I asked for:
+
+1. Verify my TODO part
+2. How to run the React Profiler
+3. Stretch task on executing lighthouse to verify performance score, and improve performance score
+4. Verify my test for features of spice level
+
+- What I kept, changed or rejected, and why:
+
+1. I had issues with updating scripts, then AI said I miss comma (,)
+3. Default the lighthouse tick all score that wanted to evaluate, and since the lab 8 said wanted to know the performance score so I only tick performance.
+4. Since we wanted to test the implementation of logic in filtering spice level, I need to check if the given logic same as my implementation.
+
+- One thing the AI got wrong and how I fixed it:
+
+2. For react profiler, I do asked on how to ensure only the clicked card and cart badge only re-render, and follow the lab 8 instructions. It suggest some changes neeeded which I need to verify back on lab 8 to ensure it align with what needed to be changes. 
+3. Several evaluation need to be done for lighthouse because the score not consistent for the first two result. The AI help me on suggesting improvement to improve the score, however the score is consistent which needed my identification of possible improvement to increase performance score. 
+4. The AI not give full test of the part that need to be tested including edge tests. So I provided my implemetation of filtering the spice level and AI give me the recommended testing. 
