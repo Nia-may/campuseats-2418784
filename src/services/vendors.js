@@ -92,3 +92,23 @@ export async function seedDemoData(vendors) {
   }
   await batch.commit()
 }
+
+export async function updateMenuPhotos(vendors, vendorId){
+  const batch=writeBatch(db)
+
+  const vendor = vendors.find(v => v.id === vendorId)
+
+  if (!vendor){
+    throw new Error('Vendor not found')
+  }
+
+  for (const item of vendor.menu){
+    if (item.photoUrl){
+      batch.update(
+        doc(db, 'vendors', vendorId, 'menu', item.id),
+        {photoUrl: item.photoUrl}
+      )
+    }
+  }
+  await batch.commit
+}

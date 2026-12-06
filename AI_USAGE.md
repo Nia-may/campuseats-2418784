@@ -191,6 +191,8 @@ Then, I added a dropdown to the vendor dashboard so vendors can select a spice l
 2. How to run the React Profiler
 3. Stretch task on executing lighthouse to verify performance score, and improve performance score
 4. Verify my test for features of spice level
+5. When shop is closed, button disable to add the menu and item remove on cart
+6. Update cancel order button
 
 - What I kept, changed or rejected, and why:
 

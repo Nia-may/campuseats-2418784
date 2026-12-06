@@ -3,7 +3,7 @@ import { useCart } from '../hooks/useCart.js'
 import {useAuth} from '../hooks/useAuth.js'
 import { useNavigate } from 'react-router' //when guests add food direct to login page
 
-function MenuList({ items, maxSpice, setMaxSpice }) {
+function MenuList({ items, maxSpice, setMaxSpice, isOpen }) {
   const { addToCart } = useCart()
 
   //get current auth info
@@ -12,7 +12,7 @@ function MenuList({ items, maxSpice, setMaxSpice }) {
   const navigate = useNavigate()
 
   function handleAddToCart(item) {
-    if (loading) return
+    if (loading || !isOpen) return //when not open, cannot add item
 
     if (!user) {
       navigate('/login')
@@ -88,6 +88,7 @@ function MenuList({ items, maxSpice, setMaxSpice }) {
               key={item.id}
               item={item}
               onAdd={handleAddToCart}
+              isOpen={isOpen}
             />
           ))}
         </div>

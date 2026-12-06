@@ -69,9 +69,12 @@ service cloud.firestore {
         && request.time < resource.data.createdAt + duration.value(5, 'm');
 
       // TODO 6: Students can cancel their own Received orders within the first 5 minutes.
-      allow delete: if signedIn()
+      //cancelled orders still can be retained not permanently delete (update)
+      allow update: if signedIn()
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received'
+        && request.resource.data.status == 'Cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.time < resource.data.createdAt + duration.value(5, 'm');
     }
   }

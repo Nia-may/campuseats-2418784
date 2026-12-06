@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 
 // Like useState, but saves data in localStorage.
 export function useLocalStorage(key, initialValue, enabled = true) {
@@ -72,7 +72,7 @@ export function useLocalStorage(key, initialValue, enabled = true) {
       : initialValue
 
   // Update the value.
-  function setValue(newValue) {
+  const setValue= useCallback((newValue) => {
     if (!enabled || !key) return
 
     setStored(current => {
@@ -86,12 +86,15 @@ export function useLocalStorage(key, initialValue, enabled = true) {
           ? newValue(currentValue)
           : newValue
 
+      if (current.key === key && current.value === updatedValue){
+        return current
+      }
+
       return {
         key,
         value: updatedValue
       }
     })
-  }
-
+  }, [key, enabled, initialValue]) 
   return [value, setValue]
 }

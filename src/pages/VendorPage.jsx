@@ -28,7 +28,8 @@ function VendorPage() {
       <MenuList 
       items={items}
       maxSpice={maxSpice}
-      setMaxSpice={setMaxSpice} />
+      setMaxSpice={setMaxSpice}
+      isOpen={vendor.isOpen} />
     </section>
   )
 }

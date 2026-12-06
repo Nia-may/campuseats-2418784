@@ -1,6 +1,6 @@
 import { memo } from 'react'
 
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, isOpen }) {
   return (
     <article className="card menu-card">
       {item.photoUrl ? (
@@ -23,8 +23,8 @@ function MenuItemCard({ item, onAdd }) {
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
-      <button className="btn" disabled={!item.available} onClick={() => onAdd(item)}>
-        {item.available ? 'Add to cart' : 'Sold out'}
+      <button className="btn" disabled={!item.available ||!isOpen} onClick={() => onAdd(item)}>
+        {!isOpen ? 'Shop closed': item.available ? 'Add to cart' : 'Sold out'}
       </button>
     </article>
   )

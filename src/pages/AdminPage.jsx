@@ -10,10 +10,10 @@ function AdminPage(){
     async function handleApprove(vendor){
         try {
             await approveVendor(vendor);
-            setMessage('${vendor.name} approved.')
+            setMessage(`${vendor.name} approved.`);
         }
-        catch (err){
-            setMessage('Could not approve: ${err.message')
+        catch (err) {
+            setMessage(`Could not approve: ${err.message}`);
         }
     }
 
