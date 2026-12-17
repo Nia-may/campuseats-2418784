@@ -148,5 +148,5 @@ Hosting URL: https://campuseats-2418784.web.app
 In package.json I'm missing , between every script, so i got the error
 
 3. One decision from Weeks 5–8 you would make differently now, and why.
-If I have more time, I want to make more proper dashboard page so it will be more organized and the layout managable for vendor owner. I'm not added image for all the menu, so it would be better to add image to all menu item to make it like proper ordering web. 
+I want to make more proper dashboard page so it will be more organized and the layout managable for vendor owner. I'm not added image for all the menu to show how it will show if no image added, but if want to to be used fore real user it would be better to add image to all menu item to make it like proper ordering web. 
 The spice-level filtering logic could be seperate into a pure function instead of keeping it embedded in other components and Firebase queries. This would make the code easier to test, maintain, and reuse. 

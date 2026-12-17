@@ -10,14 +10,12 @@ function DashboardPage() {
   const { user } = useAuth()
   const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [user?.uid])
   if (loading) return <Loading />
-  if (!vendor) return <p className="muted">You do not own a shop yet. <Link 
-to="/become-vendor">Apply</Link>.</p>
+  if (!vendor) return <p className="muted">You do not own a shop yet. <Link to="/become-vendor">Apply</Link>.</p>
   return (
-    <section>
-      <h2 className="section-title">{vendor.name} dashboard</h2>
+    <section className='vendor-dashboard'>
+      <h2 className="section-title">{vendor.name} Dashboard</h2>
       <label><input type="checkbox" checked={vendor.isOpen}
-        onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Open 
-now</label>
+        onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Open now</label>
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
     </section>
